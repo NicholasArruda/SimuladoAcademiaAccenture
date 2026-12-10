@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QE Quiz</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Botão flutuante / topo para alternar tema -->
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema escuro"
+        title="Alternar tema">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">Escuro</span>
+    </button>
+
+    <!-- ========== START SCREEN ========== -->
+    <div id="start-screen" class="screen active">
+        <div class="container">
+            <div class="header">
+                <div class="badge">Academia QE — Accenture</div>
+                <h1>Simulado de Quality Engineering</h1>
+                <p id="quiz-subtitle">Fundamentos de QA + BDD · 40 questões objetivas</p>
+            </div>
+
+            <div class="card">
+                <h2 style="font-size: 1.1rem; margin-bottom: 16px;">Escolha o modo</h2>
+
+                <div class="start-options">
+                    <div class="option-card selected" data-mode="practice" onclick="selectMode(this)">
+                        <div class="option-icon">📚</div>
+                        <div class="option-text">
+                            <h3>Modo Prática</h3>
+                            <p>Sem tempo. Veja o feedback após cada resposta.</p>
+                        </div>
+                    </div>
+
+                    <div class="option-card" data-mode="exam" onclick="selectMode(this)">
+                        <div class="option-icon">⏱️</div>
+                        <div class="option-text">
+                            <h3>Modo Prova</h3>
+                            <p>40 minutos (1 min/questão). Feedback apenas no final.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="startQuiz()">Iniciar Simulado →</button>
+            </div>
+
+            <div class="footer">
+                Material: Fundamentos de Quality Engineering + BDD
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== QUIZ SCREEN ========== -->
+    <div id="quiz-screen" class="screen">
+        <div class="quiz-header">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+            </div>
+            <div class="quiz-meta">
+                <span id="question-counter">Questão 1 de 40</span>
+                <div class="timer" id="timer" style="display: none;">
+                    <span>⏱️</span>
+                    <span id="timer-value">40:00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="card">
+                <div class="question-number" id="q-number">Questão 1</div>
+                <div class="question-text" id="q-text"></div>
+                <div class="options" id="q-options"></div>
+
+                <div id="feedback-area"></div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()" disabled>←
+                        Anterior</button>
+                    <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>Próxima →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== RESULT SCREEN ========== -->
+    <div id="result-screen" class="screen">
+        <div class="container">
+            <div class="header">
+                <div class="badge">Resultado Final</div>
+                <h1>Simulado Concluído</h1>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <div class="score-circle" id="score-circle">
+                    <svg width="160" height="160">
+                        <circle class="score-track" cx="80" cy="80" r="70" fill="none" stroke-width="10" />
+                        <circle id="score-arc" cx="80" cy="80" r="70" fill="none" stroke="#3b82f6" stroke-width="10"
+                            stroke-dasharray="440" stroke-dashoffset="440" stroke-linecap="round" />
+                    </svg>
+                    <div class="score-value" id="score-value">0%</div>
+                    <div class="score-label">de acerto</div>
+                </div>
+
+                <div class="result-message" id="result-message">
+                    <h2></h2>
+                    <p></p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card correct">
+                        <div class="stat-value" id="stat-correct">0</div>
+                        <div class="stat-label">Acertos</div>
+                    </div>
+                    <div class="stat-card incorrect">
+                        <div class="stat-value" id="stat-incorrect">0</div>
+                        <div class="stat-label">Erros</div>
+                    </div>
+                    <div class="stat-card percent">
+                        <div class="stat-value" id="stat-total">40</div>
+                        <div class="stat-label">Questões</div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="showReview()">Revisar Respostas</button>
+                    <button class="btn btn-primary" onclick="restartQuiz()">Novo Simulado</button>
+                </div>
+            </div>
+
+            <!-- Review Section (hidden initially) -->
+            <div class="card" id="review-section" style="display: none; margin-top: 20px;">
+                <h2 style="font-size: 1.1rem; margin-bottom: 16px;">Revisão das Questões</h2>
+                <div class="review-list" id="review-list"></div>
+            </div>
+
+            <div class="footer">
+                Material: Fundamentos de Quality Engineering + BDD
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
